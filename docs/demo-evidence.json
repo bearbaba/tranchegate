@@ -1,0 +1,649 @@
+{
+  "contract": "0xD32D7bF6FC7f93FF212A9Dfe840FAB1587d5900b",
+  "protocol": "tranchegate-v1",
+  "funder": "0x65125aC62978cD7C862505dfDef38074A6F4264B",
+  "grantee": "0x92ae3487aA5fbf7B358E16F78b62c2Cd61Ce1067",
+  "trigger": "0x42ec49f2eB9A2C57ab555FAA170475CbcdfBdf88",
+  "grants": {
+    "tg-main-20261221": {
+      "adjudication_window_secs": 86400,
+      "closed_at": 1797815499,
+      "conserved": true,
+      "created_at": 1797814801,
+      "current_tranche": 3,
+      "funder": "0x65125ac62978cd7c862505dfdef38074a6f4264b",
+      "grant_id": "tg-main-20261221",
+      "grantee": "0x92ae3487aa5fbf7b358e16f78b62c2cd61ce1067",
+      "held": 0,
+      "locked_wei": 100000000000000000,
+      "refunded": 0,
+      "released": 100000000000000000,
+      "snapshot_sha256": "f1d5e17b2fed1bbaa6769c966a3043b15c5be12ce047a8f50dd6bb77ba747306",
+      "status": "COMPLETED",
+      "tranche_deadline_at": 1797901802,
+      "tranche_window_secs": 86400,
+      "tranches": [
+        {
+          "adjudication_deadline_at": 1797901371,
+          "amount_wei": 30000000000000000,
+          "attempts": 1,
+          "criteria": "Criterion 1: the dashboard names the product GrantBoard. Criterion 2: the dashboard shows tranche progress bars.",
+          "criteria_count": 2,
+          "evidence_sha256": "6484c554239698227a4c86e61e72e38d5cdc24ada80b18bb16f401fb692c4c2b",
+          "evidence_text": "GrantBoard release notes. The dashboard names the product GrantBoard in the header, and the dashboard shows tranche progress bars for every active grant.",
+          "evidence_url": "https://example.com/tranchegate/tg-main-20261221",
+          "index": 0,
+          "milestone": "Milestone 1: ship the public grant dashboard.",
+          "released_wei": 30000000000000000,
+          "settled_at": 1797815057,
+          "status": "RELEASED",
+          "submitted_at": 1797814971
+        },
+        {
+          "adjudication_deadline_at": 1797901761,
+          "amount_wei": 30000000000000000,
+          "attempts": 2,
+          "criteria": "Criterion 1: the summary names the reviewer NorthPeak Labs. Criterion 2: the summary reports zero critical findings.",
+          "criteria_count": 2,
+          "evidence_sha256": "3a6bba2bd208c55b1e6663951f306e8a432e45d3ee3edc9aea12a01478486249",
+          "evidence_text": "Security review summary. The summary names the reviewer NorthPeak Labs, and the summary reports zero critical findings across the disbursement contract.",
+          "evidence_url": "https://example.com/tranchegate/tg-main-20261221",
+          "index": 1,
+          "milestone": "Milestone 2: publish the security review summary.",
+          "released_wei": 30000000000000000,
+          "settled_at": 1797815402,
+          "status": "RELEASED",
+          "submitted_at": 1797815361
+        },
+        {
+          "adjudication_deadline_at": 1797901858,
+          "amount_wei": 40000000000000000,
+          "attempts": 1,
+          "criteria": "Criterion 1: the documentation lists the create_grant endpoint. Criterion 2: the documentation gives a rate limit of 600 requests per minute.",
+          "criteria_count": 2,
+          "evidence_sha256": "74338f90ac00576119fec0c4baa401381b972b8ee61a1e9648e60613c8a460e2",
+          "evidence_text": "API documentation. The documentation lists the create_grant endpoint with examples, and the documentation gives a rate limit of 600 requests per minute for public clients.",
+          "evidence_url": "https://example.com/tranchegate/tg-main-20261221",
+          "index": 2,
+          "milestone": "Milestone 3: release the public API documentation.",
+          "released_wei": 40000000000000000,
+          "settled_at": 1797815499,
+          "status": "RELEASED",
+          "submitted_at": 1797815458
+        }
+      ]
+    },
+    "tg-fail-20261221": {
+      "adjudication_window_secs": 86400,
+      "closed_at": 1797815792,
+      "conserved": true,
+      "created_at": 1797815552,
+      "current_tranche": 0,
+      "funder": "0x65125ac62978cd7c862505dfdef38074a6f4264b",
+      "grant_id": "tg-fail-20261221",
+      "grantee": "0x92ae3487aa5fbf7b358e16f78b62c2cd61ce1067",
+      "held": 0,
+      "locked_wei": 50000000000000000,
+      "refunded": 50000000000000000,
+      "released": 0,
+      "snapshot_sha256": "f198c0b62353da2ba0f2c683c1bba83c2934efe6ddbd6877d92cc90e56092c23",
+      "status": "TERMINATED_FAIL",
+      "tranche_deadline_at": 1797902095,
+      "tranche_window_secs": 86400,
+      "tranches": [
+        {
+          "adjudication_deadline_at": 1797902147,
+          "amount_wei": 20000000000000000,
+          "attempts": 2,
+          "criteria": "Criterion 1: the prototype is named FieldSense One. Criterion 2: the prototype battery lasts 30 days.",
+          "criteria_count": 2,
+          "evidence_sha256": "f3b5c2268cc9f328faf703a2a554982b46c9610d5550d9a0d33e7e8197a76025",
+          "evidence_text": "Meeting minutes about office chairs and holiday schedules.",
+          "evidence_url": "https://example.com/tranchegate/tg-fail-20261221",
+          "index": 0,
+          "milestone": "Milestone 1: deliver the field sensor prototype.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "FAILED",
+          "submitted_at": 1797815747
+        },
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 30000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the shipment count is 100 units. Criterion 2: the shipment destination is Da Nang warehouse.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 1,
+          "milestone": "Milestone 2: ship one hundred sensor units.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        }
+      ]
+    },
+    "tg-timeout-20261221": {
+      "adjudication_window_secs": 20,
+      "closed_at": 1797815970,
+      "conserved": true,
+      "created_at": 1797815846,
+      "current_tranche": 0,
+      "funder": "0x65125ac62978cd7c862505dfdef38074a6f4264b",
+      "grant_id": "tg-timeout-20261221",
+      "grantee": "0x92ae3487aa5fbf7b358e16f78b62c2cd61ce1067",
+      "held": 0,
+      "locked_wei": 20000000000000000,
+      "refunded": 20000000000000000,
+      "released": 0,
+      "snapshot_sha256": "7bc7b2a9e52a22c6f386b843112f4634c3d43a2678537be226aa13e24d735f1b",
+      "status": "TIMEOUT_REFUNDED",
+      "tranche_deadline_at": 1797902246,
+      "tranche_window_secs": 86400,
+      "tranches": [
+        {
+          "adjudication_deadline_at": 1797815905,
+          "amount_wei": 10000000000000000,
+          "attempts": 1,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "be66a9f0610e6c5565b285ccd23e5ae54b3e10946d425a7d385919723d2aac11",
+          "evidence_text": "Status page. The status page names the service StatusGate and the status page shows uptime of 99.9 percent.",
+          "evidence_url": "https://example.com/tranchegate/tg-timeout-20261221",
+          "index": 0,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 1797815885
+        },
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 10000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 1,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        }
+      ]
+    },
+    "tg-cancel-20261221": {
+      "adjudication_window_secs": 86400,
+      "closed_at": 1797816055,
+      "conserved": true,
+      "created_at": 1797816011,
+      "current_tranche": 0,
+      "funder": "0x65125ac62978cd7c862505dfdef38074a6f4264b",
+      "grant_id": "tg-cancel-20261221",
+      "grantee": "0x92ae3487aa5fbf7b358e16f78b62c2cd61ce1067",
+      "held": 0,
+      "locked_wei": 20000000000000000,
+      "refunded": 20000000000000000,
+      "released": 0,
+      "snapshot_sha256": "8b9fd16008b0f84b6d6b56907a27d1163598e3c1d58c070da0d557f7ddc2aee1",
+      "status": "CANCELLED",
+      "tranche_deadline_at": 1797902411,
+      "tranche_window_secs": 86400,
+      "tranches": [
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 10000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 0,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        },
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 10000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 1,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        }
+      ]
+    },
+    "tg-expire-20261221": {
+      "adjudication_window_secs": 86400,
+      "closed_at": 1797816137,
+      "conserved": true,
+      "created_at": 1797816094,
+      "current_tranche": 0,
+      "funder": "0x65125ac62978cd7c862505dfdef38074a6f4264b",
+      "grant_id": "tg-expire-20261221",
+      "grantee": "0x92ae3487aa5fbf7b358e16f78b62c2cd61ce1067",
+      "held": 0,
+      "locked_wei": 20000000000000000,
+      "refunded": 20000000000000000,
+      "released": 0,
+      "snapshot_sha256": "78ed5f19ecdf21c61ebf19921ec5018cab43382b34befa856278ccaa1f4d5128",
+      "status": "EXPIRED",
+      "tranche_deadline_at": 1797816099,
+      "tranche_window_secs": 5,
+      "tranches": [
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 10000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 0,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        },
+        {
+          "adjudication_deadline_at": 0,
+          "amount_wei": 10000000000000000,
+          "attempts": 0,
+          "criteria": "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent.",
+          "criteria_count": 2,
+          "evidence_sha256": "",
+          "evidence_text": "",
+          "evidence_url": "",
+          "index": 1,
+          "milestone": "Milestone: publish the status page.",
+          "released_wei": 0,
+          "settled_at": 0,
+          "status": "REFUNDED",
+          "submitted_at": 0
+        }
+      ]
+    }
+  },
+  "verdicts": {
+    "tg-main-20261221#0#1": {
+      "adjudicated_at": 1797815057,
+      "amount_wei": 30000000000000000,
+      "attempt": 1,
+      "criteria_met": [
+        true,
+        true
+      ],
+      "grant_id": "tg-main-20261221",
+      "outcome": "PASS",
+      "quote_evidence": "The dashboard names the product GrantBoard in the header, and the dashboard shows tranche progress bars for every active grant.",
+      "quote_sealed": "Criterion 1: the dashboard names the product GrantBoard. Criterion 2: the dashboard shows tranche progress bars.",
+      "reason": "The evidence explicitly confirms both that the dashboard names the product GrantBoard and that it shows tranche progress bars.",
+      "released_wei": 30000000000000000,
+      "tranche_index": 0,
+      "verdict_digest": "bb1442205241b41b255ddac031a34ad8368868f316621d1a0ed25bb976d8cd8d"
+    },
+    "tg-main-20261221#1#1": {
+      "adjudicated_at": 1797815270,
+      "amount_wei": 30000000000000000,
+      "attempt": 1,
+      "criteria_met": [
+        false,
+        false
+      ],
+      "grant_id": "tg-main-20261221",
+      "outcome": "FAIL",
+      "quote_evidence": "Weekly notes: the team discussed roadmap colours, community calls and a new logo draft for next quarter.",
+      "quote_sealed": "Criterion 1: the summary names the reviewer NorthPeak Labs.",
+      "reason": "The evidence is unrelated weekly notes and does not show a security review summary naming NorthPeak Labs or reporting zero critical findings.",
+      "released_wei": 0,
+      "tranche_index": 1,
+      "verdict_digest": "68c44830e95067a71b47e246de2b899ed4af9af469c785e1af20e200102eac47"
+    },
+    "tg-main-20261221#1#2": {
+      "adjudicated_at": 1797815402,
+      "amount_wei": 30000000000000000,
+      "attempt": 2,
+      "criteria_met": [
+        true,
+        true
+      ],
+      "grant_id": "tg-main-20261221",
+      "outcome": "PASS",
+      "quote_evidence": "The summary names the reviewer NorthPeak Labs",
+      "quote_sealed": "the summary names the reviewer NorthPeak Labs",
+      "reason": "The evidence explicitly states the reviewer as NorthPeak Labs (Criterion 1) and reports zero critical findings (Criterion 2).",
+      "released_wei": 30000000000000000,
+      "tranche_index": 1,
+      "verdict_digest": "a098e2309a2b81ed5e656ca9dcd23adb60e4be3c669026eae2164d7de2eb6620"
+    },
+    "tg-main-20261221#2#1": {
+      "adjudicated_at": 1797815499,
+      "amount_wei": 40000000000000000,
+      "attempt": 1,
+      "criteria_met": [
+        true,
+        true
+      ],
+      "grant_id": "tg-main-20261221",
+      "outcome": "PASS",
+      "quote_evidence": "The documentation lists the create_grant endpoint with examples, and the documentation gives a rate limit of 600 requests per minute",
+      "quote_sealed": "the documentation lists the create_grant endpoint",
+      "reason": "Criterion 1 is met: the evidence states the documentation lists the create_grant endpoint. Criterion 2 is met: the evidence states the documentation gives a rate limit of 600 requests per minute.",
+      "released_wei": 40000000000000000,
+      "tranche_index": 2,
+      "verdict_digest": "30e869e23493579235b0d83fbb316305aff14cab77f69376bca8db04df643f09"
+    },
+    "tg-fail-20261221#0#1": {
+      "adjudicated_at": 1797815695,
+      "amount_wei": 20000000000000000,
+      "attempt": 1,
+      "criteria_met": [
+        false,
+        false
+      ],
+      "grant_id": "tg-fail-20261221",
+      "outcome": "FAIL",
+      "quote_evidence": "A poem about rain on tin roofs and rivers after midnight.",
+      "quote_sealed": "Criterion 1: the prototype is named FieldSense One. Criterion 2: the prototype battery lasts 30 days.",
+      "reason": "The evidence is a poem about rain and rivers and contains no information about a prototype, its name 'FieldSense One', or a 30-day battery life. Neither acceptance criterion is proven by this evidence, so the sealed tranche must not be released.",
+      "released_wei": 0,
+      "tranche_index": 0,
+      "verdict_digest": "1d8c3b8188a7634b45a51b5b8c1ae19657ec6b5f23a7420d0be10a732559b7a3"
+    },
+    "tg-fail-20261221#0#2": {
+      "adjudicated_at": 1797815792,
+      "amount_wei": 20000000000000000,
+      "attempt": 2,
+      "criteria_met": [
+        false,
+        false
+      ],
+      "grant_id": "tg-fail-20261221",
+      "outcome": "FAIL",
+      "quote_evidence": "Meeting minutes about office chairs and holiday schedules.",
+      "quote_sealed": "Criterion 1: the prototype is named FieldSense One. Criterion 2: the prototype battery lasts 30 days.",
+      "reason": "The evidence establishes neither the prototype's name nor a 30-day battery life.",
+      "released_wei": 0,
+      "tranche_index": 0,
+      "verdict_digest": "a1ca1910963494c1e576c1dced1696075827269800257dea2cc2f954d737d3d2"
+    }
+  },
+  "balance_deltas": {
+    "tg-main-20261221#0#1": {
+      "funder_delta_wei": 0,
+      "grantee_delta_wei": 30000000000000000
+    },
+    "tg-main-20261221#1#1": {
+      "funder_delta_wei": 0,
+      "grantee_delta_wei": 0
+    },
+    "tg-main-20261221#1#2": {
+      "funder_delta_wei": 0,
+      "grantee_delta_wei": 30000000000000000
+    },
+    "tg-main-20261221#2#1": {
+      "funder_delta_wei": 0,
+      "grantee_delta_wei": 40000000000000000
+    },
+    "tg-fail-20261221#0#1": {
+      "funder_delta_wei": 0,
+      "grantee_delta_wei": 0
+    },
+    "tg-fail-20261221#0#2": {
+      "funder_delta_wei": 50000000000000000,
+      "grantee_delta_wei": 0
+    },
+    "tg-timeout-20261221#timeout": {
+      "funder_delta_wei": 20000000000000000,
+      "grantee_delta_wei": 0
+    }
+  },
+  "stats": {
+    "grants_completed": 1,
+    "grants_created": 5,
+    "grants_terminated": 4,
+    "protocol": "tranchegate-v1",
+    "total_held_wei": 0,
+    "total_locked_wei": 210000000000000000,
+    "total_refunded_wei": 110000000000000000,
+    "total_released_wei": 100000000000000000,
+    "tranches_released": 3
+  },
+  "txs": [
+    {
+      "label": "deploy TrancheGate",
+      "tx": "0x64674f433f650ef465f21fe3f1fc69b577b28399e58a7c9ba3bb49b453fd960d",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant amounts sum != locked (expect rejection)",
+      "tx": "0x1c983049880752896947d4e87805c1396f56ab98e0e478ca5c0d454596e57f2d",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant tg-main-20261221 lock 100000000000000000 wei",
+      "tx": "0xede04d32f5a97341a380286d202a7aabb78f46c791a8f18945f1ff15049b2716",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence by funder not grantee (expect rejection)",
+      "tx": "0x93165416de7d50a2803979b01801f15a7df703c7acea4b789cbaf8122b090338",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence wrong hash (expect rejection)",
+      "tx": "0x6e1fd34d98300950fbd07357815a3fd2ba21f15822617274ca66cfef14b6af9b",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "expire before deadline (expect rejection)",
+      "tx": "0x7e4e85f35ee388aee5b7843d804a91542241a2599ce52b3fbc4f107b70680627",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-main-20261221 tranche 0",
+      "tx": "0x3cb933f43dce544b8faefbda807f69d1e493d2d86a1c5a4d56a0b9581a711e69",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "cancel after evidence (expect rejection)",
+      "tx": "0x8c0bf7b877d61a962093cb9c332076150729645bbd93495d6bd7f49ce8e4dd02",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-main-20261221 tranche 0 attempt 1 (try 1)",
+      "tx": "0xc29a769d830b45dc3c4ee565e21f424a45d10211c6ceae2d9c3bbae3a80ad3d3",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate replay after release (expect rejection)",
+      "tx": "0x7e53e1cb5eb80c49c7109fe49866a7d293817081ac3a30c7c1e9463472f3addc",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-main-20261221 tranche 1",
+      "tx": "0x320484dcdeddbdaa7530db19dd3c56148f225e67f014ceef3faf3109f03e70d9",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant amounts sum != locked (expect rejection)",
+      "tx": "0x795025fd788d8445045b099312343d703faa4f1223afef3146ef67c16dcd8e34",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-main-20261221 tranche 1 attempt 1 (try 1)",
+      "tx": "0x7c357ff7cadc132e8c898c7fe56de5268754721489b9b97eb2afa691f5d4ae8c",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "revision replay identical evidence (expect rejection)",
+      "tx": "0xfb944e22c8d0af22283ada3d088eabf453587aaed16a67bad61a92e42add565c",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-main-20261221 tranche 1",
+      "tx": "0x772780553348f2f766a90ef7c592966f17120902e112bbf1a6be6d4d330e6132",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-main-20261221 tranche 1 attempt 2 (try 1)",
+      "tx": "0xd5907480344ba072e004d015b8537b3caa7f9986ddac17297bcf05b375b23cf8",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-main-20261221 tranche 2",
+      "tx": "0x8abdf0680226a32bc38f3eeb0790aee2d868750ff8edf8c4c34873d974954d18",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-main-20261221 tranche 2 attempt 1 (try 1)",
+      "tx": "0x6d4bb9d6dcff6e5d33ca3730079f2cfa15804e3148ae5efe1cdca685ede998e5",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant tg-fail-20261221 lock 50000000000000000 wei",
+      "tx": "0xcd1af585d005041aea133f60ec3feebc3b0844065dee251af52a264fcdf9af8a",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-fail-20261221 tranche 0",
+      "tx": "0xf7da366e170d5bc9060acb5cf3812b8aeeedb318910ed315d0253fca452d2803",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-fail-20261221 tranche 0 attempt 1 (try 1)",
+      "tx": "0x35da188227142592cbc019835ec034c888c4b9ecf350157f98c5506847a5c7dc",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-fail-20261221 tranche 0",
+      "tx": "0x20f75481ed9221a5169080a262b3f4c3496084032ad43582dc68b63428b1069d",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate tg-fail-20261221 tranche 0 attempt 2 (try 1)",
+      "tx": "0x63b672c2d8e54e3892f36c0a1f06fafcd59ae5d5b627e25ba85e916252c19785",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant tg-timeout-20261221 lock 20000000000000000 wei",
+      "tx": "0xff587a82e3228e01f59206c9fdcf962a9fc394fab8e94914e73ac5f92ec66f74",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit evidence tg-timeout-20261221 tranche 0",
+      "tx": "0xc7d6b9f7401d4c748b424546ad6296e01f982f274cc94bd0f1667112622f1ea3",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate after consensus timeout (expect rejection)",
+      "tx": "0x4b4de150a25f505d0865d93a35ba9fd713cd2b5e88d08929b63d968adcdd4bcf",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "consensus timeout refund all unreleased to funder",
+      "tx": "0x817c683bc24fd33caa969d2c4de10b137282bb247451d7787b5c6acb19059c95",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant tg-cancel-20261221 lock 20000000000000000 wei",
+      "tx": "0xe170395caa8cfeda43126ae74415a5659a556f8502dce1437e2cadaaf923ca47",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "cancel before evidence full refund",
+      "tx": "0x134a9b931d24298376b87cbc6b9e00161b88238360a4061a4ad574928a9a57a5",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create grant tg-expire-20261221 lock 20000000000000000 wei",
+      "tx": "0xfaabfb7c80f76f5fc3e6ac220aad490355f5ad98fac64eaf250791fa39c8e325",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "expire after tranche deadline refund unreleased",
+      "tx": "0x60ec95948d4ab6f05114cab99b0398954b87712d70ecb000c53989d842daf201",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    }
+  ]
+}

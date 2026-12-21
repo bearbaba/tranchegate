@@ -384,6 +384,7 @@ function trancheState(t, grant, i){
   const st = String(t.status || t.state || "").toLowerCase();
   if(["pass","passed","released","paid"].includes(st)) return "pass";
   if(["fail","failed","rejected"].includes(st)) return "fail";
+  if(st === "refunded") return "refunded";
   const cur = Number(grant.current_tranche ?? grant.current ?? -1);
   if(st === "current" || st === "open" || st === "evidence" || i === cur) return "current";
   return "locked";
@@ -404,9 +405,10 @@ function renderGrants(){
     const tranches = g.tranches || [];
     const rows = tranches.map((t,i) => {
       const st = trancheState(t, g, i);
-      const node = st==="pass" ? "✓" : st==="fail" ? "✕" : String(i+1);
+      const node = st==="pass" ? "✓" : st==="fail" ? "✕" : st==="refunded" ? "↩" : String(i+1);
       const pill = st==="pass" ? `<span class="pill">PASS · released</span>`
         : st==="fail" ? `<span class="pill red">FAIL</span>`
+        : st==="refunded" ? `<span class="pill grey">REFUNDED to funder</span>`
         : st==="current" ? `<span class="pill copper">current gate${t.attempts?` · attempt ${esc(t.attempts)}`:""}</span>`
         : `<span class="pill grey">locked</span>`;
       const criteria = (t.criteria || []).map(c => `<span>${esc(typeof c === "string" ? c : (c.text || c.criterion || JSON.stringify(c)))}</span>`).join("");

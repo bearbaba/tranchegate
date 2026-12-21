@@ -75,7 +75,7 @@
           "criteria": [
             "Criterion 1: the shipment count is 100 units. Criterion 2: the shipment destination is Da Nang warehouse."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         }
       ]
@@ -97,7 +97,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 1
         },
         {
@@ -106,7 +106,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         }
       ]
@@ -128,7 +128,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         },
         {
@@ -137,7 +137,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         }
       ]
@@ -159,7 +159,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         },
         {
@@ -168,7 +168,7 @@
           "criteria": [
             "Criterion 1: the status page names the service StatusGate. Criterion 2: the status page shows uptime of 99.9 percent."
           ],
-          "status": "failed",
+          "status": "refunded",
           "attempts": 0
         }
       ]

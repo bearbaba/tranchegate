@@ -8,7 +8,7 @@ ev = json.load(open(os.path.join(ROOT, "docs", "demo-evidence.json")))
 status_map = {"RELEASED": "passed", "ACTIVE": "current",
               "SUBMITTED": "current", "REVISION": "current",
               "LOCKED": "locked", "FAILED": "failed",
-              "REFUNDED": "failed"}
+              "REFUNDED": "refunded"}
 
 grants = []
 for gid, g in ev["grants"].items():

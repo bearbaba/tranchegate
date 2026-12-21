@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRANCHEGATE — Milestone escrow, judged by consensus</title>
+<meta name="description" content="A funder seals 2–6 tranches. GenLayer consensus judges the exact criteria of the current tranche. PASS releases exactly that tranche; nothing moves early, nothing pays twice.">
+<link rel="icon" href="logo.png">
+<style>
+:root{
+  --ivory:#f7f3ea; --paper:#fffdf7; --ink:#17201e; --muted:#66706a;
+  --teal:#0f766e; --teal-dark:#0b5953; --teal-pale:#dce8e2;
+  --copper:#b7793c; --copper-pale:#f3e4cf; --line:#ddd3bd; --line-soft:#e8e0cd;
+  --red:#a83a32; --red-pale:#f6e0dc; --radius:16px;
+  --shadow:0 1px 2px rgba(23,32,30,.05),0 12px 32px -18px rgba(23,32,30,.28);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(183,121,60,.055) 31px 32px)}
+a{color:var(--teal-dark)} button{font:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;word-break:break-all}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;color:var(--copper)}
+.muted{color:var(--muted)} .small{font-size:13px}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 22px;display:flex;flex-direction:column;gap:22px;
+  background:linear-gradient(180deg,#fdfaf2,#f3ecdc);border-right:1px solid var(--line)}
+main{padding:38px clamp(20px,4vw,56px) 72px;max-width:1180px;width:100%;margin:0 auto}
+section{margin-top:44px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:28px;margin:2px 0 0}
+.rule{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--copper),var(--teal) 55%,transparent);margin:10px 0 0}
+
+/* ---------- sidebar ---------- */
+.brand{display:flex;gap:13px;align-items:center}
+.brand img{width:54px;height:54px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.brand b{font-family:Georgia,serif;font-size:21px;letter-spacing:.06em;display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--muted)}
+nav{display:grid;gap:4px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;
+  color:var(--ink);text-decoration:none;font-weight:550;border:1px solid transparent}
+nav a:hover{background:var(--paper);border-color:var(--line-soft)}
+nav a i{font-style:normal;color:var(--copper);font-size:12px}
+.side-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.side-card h3{margin:0 0 8px;font-size:15px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px dashed var(--line-soft)}
+.kv:first-of-type{border-top:0}.kv b{text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--teal-pale);color:var(--teal-dark);border:1px solid #bcd2c8}
+.pill.copper{background:var(--copper-pale);color:#7c4f1e;border-color:#e3c99e}
+.pill.red{background:var(--red-pale);color:var(--red);border-color:#e5bcb5}
+.pill.grey{background:#eee9da;color:var(--muted);border-color:var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--copper);display:inline-block}
+.dot.on{background:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 16px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--ivory);font-weight:650;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.btn.teal{background:var(--teal);border-color:var(--teal)} .btn.teal:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)} .btn.ghost:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--paper)}
+.btn.copper{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(26px,4vw,46px);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;
+  border:34px solid var(--teal-pale);opacity:.55;pointer-events:none}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.06;margin:10px 0 14px;max-width:15ch;position:relative;z-index:1}
+.hero h1 em{color:var(--teal);font-style:italic}
+.hero p.lede{max-width:62ch;font-size:17px;color:#39433f;margin:0;position:relative;z-index:1}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.75fr);gap:34px;align-items:center;position:relative;z-index:1}
+.gate-diagram{background:linear-gradient(180deg,#fffef9,#f6efdd);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.gate-diagram h3{margin:0 0 4px;font-size:16px}
+.gate-row{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px dashed var(--line)}
+.gate-row:first-of-type{margin-top:10px}
+.gate-row .node{width:38px;height:38px}
+.gate-row b{display:block;font-size:14px}.gate-row span{font-size:12px;color:var(--muted)}
+.gate-row .amt{font-family:Georgia,serif;font-size:17px;color:var(--teal-dark)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.gate-diagram{display:none}}
+.guarantees{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line-soft);position:relative;z-index:1}
+.guarantees div{padding:16px 18px 2px 0}
+.guarantees div+div{border-left:1px dashed var(--line);padding-left:18px}
+.guarantees b{display:block;font-family:Georgia,serif;font-size:16px}
+.guarantees span{font-size:13px;color:var(--muted)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat .n{font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--ink)}
+.stat .n small{font-size:15px;color:var(--copper)}
+.stat .l{margin-top:7px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+
+/* ---------- mechanism ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;box-shadow:var(--shadow)}
+.step .no{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+  background:var(--copper-pale);color:#7c4f1e;border:1px solid #e3c99e;margin-bottom:11px}
+.step:nth-child(even) .no{background:var(--teal-pale);color:var(--teal-dark);border-color:#bcd2c8}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;font-size:13.5px;color:var(--muted)}
+
+/* ---------- grants / stepper ---------- */
+.grant{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.grant-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.grant h3{margin:0;font-size:21px}
+.grant-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stepper{display:grid;gap:0;margin-top:20px}
+.tranche{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;position:relative;padding:14px 0}
+.tranche+.tranche{border-top:1px dashed var(--line-soft)}
+.tranche::before{content:"";position:absolute;left:21px;top:52px;bottom:-8px;width:2px;background:var(--line)}
+.tranche:last-child::before{display:none}
+.node{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;z-index:1;
+  background:#eee9da;color:var(--muted);border:2px solid var(--line)}
+.node.pass{background:var(--teal);border-color:var(--teal);color:#fff}
+.node.fail{background:var(--red);border-color:var(--red);color:#fff}
+.node.current{background:var(--paper);border-color:var(--copper);color:#7c4f1e;box-shadow:0 0 0 5px var(--copper-pale)}
+.tranche h4{margin:2px 0 4px;font-size:16px}
+.criteria{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.criteria span{font-size:12px;background:var(--ivory);border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px}
+.amount{text-align:right;font-family:Georgia,serif;font-size:19px;white-space:nowrap}
+.amount small{display:block;font-family:inherit;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.empty{background:repeating-linear-gradient(-45deg,var(--paper) 0 14px,#fbf7ec 14px 28px);
+  border:1.5px dashed var(--line);border-radius:20px;padding:34px;text-align:center}
+.empty h3{font-size:22px;margin:0 0 8px}.empty p{max-width:56ch;margin:0 auto;color:var(--muted)}
+
+/* ---------- verdicts / proofs / txs ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card blockquote{margin:10px 0;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.5}
+.card h3{margin:0 0 6px;font-size:16px}
+.txrow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;margin-bottom:9px;box-shadow:var(--shadow)}
+
+/* ---------- console ---------- */
+.console-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.panel.wide{grid-column:1/-1}
+.panel h3{margin:0 0 4px;font-size:20px}
+.panel .hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fffef9;
+  font:inherit;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--teal-pale);border-color:var(--teal)}
+textarea{resize:vertical;min-height:74px}
+textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;min-height:132px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+#log{background:var(--ink);color:#e9e2cf;border-radius:14px;padding:16px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.7;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#log a{color:#7fd1c4}
+pre.out{background:var(--ivory);border:1px solid var(--line-soft);border-radius:12px;padding:14px;overflow:auto;
+  font-size:12.5px;max-height:320px;white-space:pre-wrap;word-break:break-word}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media(max-width:1020px){.stats,.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .console-grid,.guarantees{grid-template-columns:1fr}
+  .guarantees div+div{border-left:0;padding-left:0}
+  .tranche{grid-template-columns:44px minmax(0,1fr)} .amount{grid-column:2;text-align:left}
+}
+@media(max-width:560px){.stats,.flow,.row2{grid-template-columns:1fr} main{padding:22px 16px 56px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside>
+  <div class="brand">
+    <img src="logo.png" alt="TrancheGate logo">
+    <div><b>TRANCHEGATE</b><span>Milestone escrow ledger</span></div>
+  </div>
+
+  <nav aria-label="Sections">
+    <a href="#overview">Overview <i>01</i></a>
+    <a href="#mechanism">How it gates <i>02</i></a>
+    <a href="#grants">Grant ledger <i>03</i></a>
+    <a href="#verdicts">Verdicts <i>04</i></a>
+    <a href="#proofs">Negative proofs <i>05</i></a>
+    <a href="#console">Sign console <i>06</i></a>
+  </nav>
+
+  <div class="side-card">
+    <h3>Contract</h3>
+    <div class="kv"><span class="muted">Network</span><b>GenLayer Studionet</b></div>
+    <div class="kv"><span class="muted">Address</span><b class="mono" id="contractAddr">awaiting deploy</b></div>
+    <div class="kv"><span class="muted">Status</span><span class="pill copper" id="contractPill"><span class="dot"></span>not deployed yet</span></div>
+    <p class="small" style="margin:12px 0 0"><a id="explorerLink" href="https://explorer-studio.genlayer.com" target="_blank" rel="noopener">Open in Studio explorer ↗</a></p>
+  </div>
+
+  <div class="side-card">
+    <h3>Wallet</h3>
+    <p class="small muted" style="margin:0 0 12px">Connect the funder or grantee wallet to seal grants, submit evidence and trigger adjudication. Every action is a real signed transaction.</p>
+    <button class="btn teal full" id="connectBtn" type="button">Connect wallet</button>
+    <p class="small mono" id="accountLine" style="margin:10px 0 0"></p>
+  </div>
+
+  <p class="side-foot">No early release. No double-pay.<br>Consensus judges the sealed criteria — not the funder, not the grantee.</p>
+</aside>
+
+<main id="overview">
+  <header class="hero">
+    <div class="hero-grid"><div>
+    <div class="eyebrow">GenLayer Intelligent Contract · Studionet</div>
+    <h1>Funding released only when the milestone is <em>proven.</em></h1>
+    <p class="lede">A funder locks GEN and seals <b>2–6 tranches</b> — each with its exact amount, milestone and criteria.
+    Only the current tranche accepts evidence. GenLayer consensus checks every criterion: <b>PASS</b> releases exactly
+    that tranche to the grantee and opens the next gate; <b>FAIL</b> allows one revision, and a second FAIL refunds
+    everything unreleased to the funder.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#console">Seal a grant</a>
+      <a class="btn ghost" href="#grants">Read the ledger</a>
+      <span class="pill" id="heroPill">Demo data loads from data.json</span>
+    </div></div>
+    <div class="gate-diagram" aria-hidden="true">
+      <div class="eyebrow">Anatomy of a grant</div>
+      <h3>One gate opens at a time</h3>
+      <div class="gate-row"><div class="node pass">✓</div><div><b>Tranche 1 · PASS</b><span>every criterion met → released once</span></div><div class="amt">1 GEN</div></div>
+      <div class="gate-row"><div class="node current">2</div><div><b>Tranche 2 · current gate</b><span>evidence open · one revision on FAIL</span></div><div class="amt">2 GEN</div></div>
+      <div class="gate-row"><div class="node">3</div><div><b>Tranche 3 · locked</b><span>no evidence accepted early</span></div><div class="amt">3 GEN</div></div>
+      <p class="small muted" style="margin:12px 0 0">Illustration — live grants render in the ledger below.</p>
+    </div></div>
+    <div class="guarantees">
+      <div><b>Sealed up front</b><span>Amounts, milestones and criteria are fixed at funding time — the goalposts cannot move.</span></div>
+      <div><b>One gate at a time</b><span>Evidence is accepted only for the current tranche; later tranches stay locked.</span></div>
+      <div><b>Refund is automatic</b><span>Second FAIL, tranche expiry or consensus timeout returns all unreleased GEN.</span></div>
+    </div>
+  </header>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section id="mechanism">
+    <div class="sec-head"><div><div class="eyebrow">02 · Mechanism</div><h2>Four moves, no discretion</h2><div class="rule"></div></div></div>
+    <div class="flow">
+      <div class="step"><div class="no">1</div><h3>Seal &amp; lock</h3><p><span class="mono">create_grant</span> locks the full GEN amount and seals 2–6 tranches with per-tranche wei, milestone and criteria.</p></div>
+      <div class="step"><div class="no">2</div><h3>Prove</h3><p>The grantee submits evidence — URL, text and its SHA-256 — for the current tranche only, inside its time window.</p></div>
+      <div class="step"><div class="no">3</div><h3>Consensus judges</h3><p><span class="mono">adjudicate</span> asks validators whether <b>every</b> sealed criterion is met. Exact criteria, no partial credit.</p></div>
+      <div class="step"><div class="no">4</div><h3>Release or refund</h3><p>PASS pays exactly that tranche once and opens the next. FAIL → one revision; second FAIL, expiry or timeout refunds the rest.</p></div>
+    </div>
+  </section>
+
+  <section id="grants">
+    <div class="sec-head"><div><div class="eyebrow">03 · Grant ledger</div><h2>Grants &amp; tranche gates</h2><div class="rule"></div></div>
+    <span class="pill grey" id="grantCount">0 grants</span></div>
+    <div id="grantList"></div>
+  </section>
+
+  <section id="verdicts">
+    <div class="sec-head"><div><div class="eyebrow">04 · Consensus verdicts</div><h2>What the validators said</h2><div class="rule"></div></div></div>
+    <div class="cards" id="verdictList"></div>
+  </section>
+
+  <section id="proofs">
+    <div class="sec-head"><div><div class="eyebrow">05 · Negative proofs</div><h2>Abuse cases, refused on-chain</h2><div class="rule"></div></div></div>
+    <div class="cards" id="negativeList"></div>
+    <div id="txList" style="margin-top:18px"></div>
+  </section>
+
+  <section id="console">
+    <div class="sec-head"><div><div class="eyebrow">06 · Sign console</div><h2>Act on the contract</h2><div class="rule"></div></div>
+    <span class="pill copper" id="consolePill">connect a wallet to sign</span></div>
+
+    <div class="panel wide" style="margin-bottom:16px">
+      <h3>Contract address</h3>
+      <p class="hint">Filled from <span class="mono">data.json</span> after deploy. Paste an address to override it for this session.</p>
+      <div class="row2">
+        <div><label for="contractInput">Contract</label><input id="contractInput" class="mono" placeholder="0x… (awaiting deploy)"></div>
+        <div><label>Explorer</label><p style="margin:11px 0"><a id="consoleExplorer" href="https://explorer-studio.genlayer.com" target="_blank" rel="noopener">explorer-studio.genlayer.com ↗</a></p></div>
+      </div>
+    </div>
+
+    <div class="console-grid">
+      <form class="panel" id="createForm">
+        <h3>Seal a grant</h3>
+        <p class="hint"><span class="mono">create_grant(grant_id, grantee, tranches_json, tranche_window_secs, adjudication_window_secs)</span> — payable. The value must equal the sum of tranche amounts.</p>
+        <label for="cgId">Grant ID</label><input id="cgId" required placeholder="e.g. grant-001">
+        <label for="cgGrantee">Grantee address</label><input id="cgGrantee" class="mono" required placeholder="0x…">
+        <label for="cgTranches">Tranches JSON (2–6)</label>
+        <textarea id="cgTranches" class="code" required spellcheck="false">[
+  {"amount_wei": "1000000000000000000", "milestone": "Milestone 1: working prototype live.", "criteria": "Criterion 1: the public URL loads. Criterion 2: the core flow completes end to end.", "criteria_count": 2},
+  {"amount_wei": "2000000000000000000", "milestone": "Milestone 2: public release.", "criteria": "Criterion 1: the release notes are published. Criterion 2: at least 10 external users are recorded.", "criteria_count": 2}
+]</textarea>
+        <div class="row2">
+          <div><label for="cgValue">Value (wei)</label><input id="cgValue" class="mono" required value="3000000000000000000"></div>
+          <div><label for="cgSum">Tranche sum (wei)</label><input id="cgSum" class="mono" readonly value="—"></div>
+        </div>
+        <div class="row2">
+          <div><label for="cgTrancheWindow">Tranche window (secs)</label><input id="cgTrancheWindow" type="number" min="1" required value="604800"></div>
+          <div><label for="cgAdjWindow">Adjudication window (secs)</label><input id="cgAdjWindow" type="number" min="1" required value="86400"></div>
+        </div>
+        <div class="btnrow"><button class="btn teal" type="submit">Lock GEN &amp; seal grant</button></div>
+      </form>
+
+      <form class="panel" id="evidenceForm">
+        <h3>Submit evidence</h3>
+        <p class="hint"><span class="mono">submit_evidence(grant_id, evidence_url, evidence_text, evidence_sha256)</span> — current tranche only. The SHA-256 is computed in your browser as you type.</p>
+        <label for="evGrant">Grant ID</label><input id="evGrant" required placeholder="grant-001">
+        <label for="evUrl">Evidence URL</label><input id="evUrl" type="url" required placeholder="https://…">
+        <label for="evText">Evidence text</label><textarea id="evText" required placeholder="What was delivered, where to verify it, and how each sealed criterion is met…"></textarea>
+        <label for="evSha">Evidence SHA-256 (auto)</label><input id="evSha" class="mono" readonly placeholder="computed from evidence text">
+        <div class="btnrow"><button class="btn teal" type="submit">Submit evidence</button></div>
+      </form>
+
+      <form class="panel" id="lifecycleForm">
+        <h3>Adjudicate &amp; lifecycle</h3>
+        <p class="hint">Anyone may trigger adjudication once evidence is in. Expiry, consensus-timeout refund, cancel and abandon each return or settle the unreleased remainder exactly once.</p>
+        <label for="lcGrant">Grant ID</label><input id="lcGrant" required placeholder="grant-001">
+        <div class="btnrow">
+          <button class="btn copper" type="button" data-fn="adjudicate">Adjudicate</button>
+          <button class="btn ghost" type="button" data-fn="expire_tranche">Expire tranche</button>
+          <button class="btn ghost" type="button" data-fn="refund_after_consensus_timeout">Refund after timeout</button>
+          <button class="btn ghost" type="button" data-fn="cancel_grant">Cancel grant</button>
+          <button class="btn ghost" type="button" data-fn="abandon_grant">Abandon grant</button>
+        </div>
+      </form>
+
+      <form class="panel" id="readForm">
+        <h3>Read state</h3>
+        <p class="hint">Read-only calls through the same client — no signature, no gas.</p>
+        <label for="rdGrant">Grant ID (for get_grant)</label><input id="rdGrant" placeholder="grant-001">
+        <div class="btnrow">
+          <button class="btn ghost" type="button" id="readGrantBtn">get_grant</button>
+          <button class="btn ghost" type="button" id="readStatsBtn">get_stats</button>
+        </div>
+        <label>Result</label>
+        <pre class="out" id="readOut">Nothing read yet.</pre>
+      </form>
+
+      <div class="panel wide">
+        <h3>Transaction log</h3>
+        <p class="hint">Every signed call lands here with its hash and explorer link.</p>
+        <div id="log">Ready. Connect a wallet, then seal a grant or act on an existing one.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>TRANCHEGATE · sealed tranches, consensus verdicts, exact release.</span>
+    <span id="footNote">Studionet demo — amounts shown in GEN (1 GEN = 10¹⁸ wei).</span>
+  </footer>
+</main>
+</div>
+
+<script>
+"use strict";
+const EXPLORER = "https://explorer-studio.genlayer.com";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short = a => { a = String(a || ""); return a.length > 18 ? a.slice(0,10) + "…" + a.slice(-6) : a; };
+
+function fmtGEN(wei){
+  try{
+    let v = BigInt(wei ?? 0), neg = v < 0n; if(neg) v = -v;
+    const whole = v / 10n**18n, frac = (v % 10n**18n).toString().padStart(18,"0").replace(/0+$/,"");
+    return (neg ? "-" : "") + whole.toString() + (frac ? "." + frac.slice(0,6) : "");
+  }catch{ return String(wei ?? "0"); }
+}
+const txLink = h => h ? `<a href="${EXPLORER}/tx/${esc(h)}" target="_blank" rel="noopener" class="mono">${esc(short(h))} ↗</a>` : "";
+const addrLink = a => a ? `<a href="${EXPLORER}/address/${esc(a)}" target="_blank" rel="noopener" class="mono">${esc(short(a))} ↗</a>` : "—";
+
+let DATA = {contract:"", stats:{}, grants:[], verdicts:[], txs:[], negatives:[]};
+
+function renderStats(){
+  const s = DATA.stats || {};
+  const cards = [
+    [s.grants ?? (DATA.grants||[]).length, "", "Grants sealed"],
+    [s.passed ?? 0, "", "Tranches passed"],
+    [fmtGEN(s.released_wei), "GEN", "Released to grantees"],
+    [fmtGEN(s.refunded_wei), "GEN", "Refunded to funders"],
+  ];
+  $("stats").innerHTML = cards.map(([n,u,l]) =>
+    `<div class="stat"><div class="n">${esc(n)}${u?` <small>${u}</small>`:""}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function trancheState(t, grant, i){
+  const st = String(t.status || t.state || "").toLowerCase();
+  if(["pass","passed","released","paid"].includes(st)) return "pass";
+  if(["fail","failed","rejected"].includes(st)) return "fail";
+  const cur = Number(grant.current_tranche ?? grant.current ?? -1);
+  if(st === "current" || st === "open" || st === "evidence" || i === cur) return "current";
+  return "locked";
+}
+function renderGrants(){
+  const grants = DATA.grants || [];
+  $("grantCount").textContent = grants.length + (grants.length === 1 ? " grant" : " grants");
+  if(!grants.length){
+    $("grantList").innerHTML = `<div class="empty">
+      <div class="eyebrow">Ledger awaiting its first seal</div>
+      <h3>No grants on-chain yet</h3>
+      <p>When the demo grant is sealed, it will appear here as a step-by-step gate ledger —
+      each tranche marked <b>passed</b>, <b>failed</b>, <b>current</b> or <b>locked</b>, with its sealed criteria and exact amount.
+      Seal the first one from the <a href="#console">sign console</a> below.</p></div>`;
+    return;
+  }
+  $("grantList").innerHTML = grants.map(g => {
+    const tranches = g.tranches || [];
+    const rows = tranches.map((t,i) => {
+      const st = trancheState(t, g, i);
+      const node = st==="pass" ? "✓" : st==="fail" ? "✕" : String(i+1);
+      const pill = st==="pass" ? `<span class="pill">PASS · released</span>`
+        : st==="fail" ? `<span class="pill red">FAIL</span>`
+        : st==="current" ? `<span class="pill copper">current gate${t.attempts?` · attempt ${esc(t.attempts)}`:""}</span>`
+        : `<span class="pill grey">locked</span>`;
+      const criteria = (t.criteria || []).map(c => `<span>${esc(typeof c === "string" ? c : (c.text || c.criterion || JSON.stringify(c)))}</span>`).join("");
+      return `<div class="tranche">
+        <div class="node ${st}">${node}</div>
+        <div><h4>Tranche ${i+1} — ${esc(t.milestone || t.title || "Milestone")}</h4>${pill}
+          ${criteria ? `<div class="criteria">${criteria}</div>` : ""}</div>
+        <div class="amount">${esc(fmtGEN(t.amount_wei ?? t.amount))}<small>GEN sealed</small></div>
+      </div>`;
+    }).join("");
+    return `<article class="grant">
+      <div class="grant-top"><div>
+        <h3>${esc(g.grant_id || g.id || "Grant")}</h3>
+        <div class="grant-meta">
+          <span class="pill ${String(g.status||"").toLowerCase().includes("refund")||String(g.status||"").toLowerCase().includes("fail")?"red":""}">${esc(g.status || "active")}</span>
+          <span class="small muted">funder ${addrLink(g.funder)}</span>
+          <span class="small muted">grantee ${addrLink(g.grantee)}</span>
+          ${g.tx ? `<span class="small muted">seal tx ${txLink(g.tx)}</span>` : ""}
+        </div></div>
+        <div class="amount">${esc(fmtGEN(g.released_wei ?? 0))} / ${esc(fmtGEN(g.total_wei ?? tranches.reduce((a,t)=>a+BigInt(t.amount_wei??t.amount??0),0n)))}<small>GEN released</small></div>
+      </div>
+      <div class="stepper">${rows || `<p class="muted">No tranche detail in data.json yet.</p>`}</div>
+    </article>`;
+  }).join("");
+}
+
+function renderVerdicts(){
+  const v = DATA.verdicts || [];
+  $("verdictList").innerHTML = v.length ? v.map(x => {
+    const pass = String(x.verdict || x.result || "").toUpperCase().includes("PASS");
+    return `<article class="card">
+      <span class="pill ${pass?"":"red"}">${pass?"PASS":"FAIL"}${x.tranche_index!==undefined?` · tranche ${Number(x.tranche_index)+1}`:""}</span>
+      <blockquote>“${esc(x.quote || x.reason || x.summary || "Consensus recorded.")}”</blockquote>
+      <p class="small muted" style="margin:0">${esc(x.grant_id || "")}${x.tx?` · tx ${txLink(x.tx)}`:""}</p>
+    </article>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1"><h3>No verdicts yet</h3>
+    <p>Consensus quotes will be quoted here verbatim once the first tranche is adjudicated.</p></div>`;
+}
+
+function renderProofs(){
+  const n = DATA.negatives || [];
+  $("negativeList").innerHTML = n.length ? n.map(x => `<article class="card">
+      <span class="pill red">refused</span>
+      <h3 style="margin-top:10px">${esc(x.title || x.name || x.case || "Negative case")}</h3>
+      <p class="small muted" style="margin:0 0 8px">${esc(x.detail || x.description || x.result || "")}</p>
+      ${x.tx||x.hash?`<p class="small" style="margin:0">tx ${txLink(x.tx||x.hash)}</p>`:""}
+    </article>`).join("")
+    : `<div class="empty" style="grid-column:1/-1"><h3>Negative proofs pending demo</h3>
+       <p>Early release, double-pay, evidence for a locked tranche and second-FAIL refund attempts will be listed here with their on-chain refusals.</p></div>`;
+  const txs = DATA.txs || [];
+  $("txList").innerHTML = txs.map(t => `<div class="txrow">
+      <span><b>${esc(t.label || t.action || "Transaction")}</b>${t.grant_id?` <span class="muted small">· ${esc(t.grant_id)}</span>`:""}</span>
+      ${txLink(t.hash || t.tx)}</div>`).join("");
+}
+
+function renderContract(){
+  const c = DATA.contract || "";
+  $("contractAddr").textContent = c ? short(c) : "awaiting deploy";
+  $("contractAddr").title = c;
+  $("contractPill").innerHTML = c ? `<span class="dot on"></span>live on Studionet` : `<span class="dot"></span>not deployed yet`;
+  $("contractPill").className = "pill" + (c ? "" : " copper");
+  $("explorerLink").href = c ? `${EXPLORER}/address/${c}` : EXPLORER;
+  $("consoleExplorer").href = c ? `${EXPLORER}/address/${c}` : EXPLORER;
+  if(c && !$("contractInput").value) $("contractInput").value = c;
+  $("heroPill").textContent = c ? "Live contract · Studionet" : "Awaiting deploy · console ready to sign";
+}
+
+async function loadData(){
+  try{
+    const r = await fetch("data.json", {cache:"no-store"});
+    if(r.ok) DATA = Object.assign(DATA, await r.json());
+  }catch(e){ /* placeholder / file:// — render empty state */ }
+  renderContract(); renderStats(); renderGrants(); renderVerdicts(); renderProofs();
+}
+
+/* ---------- wallet + contract (real signing) ---------- */
+let client = null, account = null;
+function log(msg){
+  const el = $("log");
+  if(el.dataset.started !== "1"){ el.textContent = ""; el.dataset.started = "1"; }
+  el.innerHTML += esc(msg).replace(/(0x[0-9a-fA-F]{64})/g,
+    h => `<a href="${EXPLORER}/tx/${h}" target="_blank" rel="noopener">${h}</a>`) + "\n";
+  el.scrollTop = el.scrollHeight;
+}
+function contractAddress(){
+  const a = $("contractInput").value.trim() || DATA.contract || "";
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a)) throw new Error("No valid contract address yet — deploy first, or paste the address above.");
+  return a;
+}
+async function ensureClient(){
+  if(client) return client;
+  if(!window.ethereum) throw new Error("No injected wallet found. Install MetaMask (or another EVM wallet) and reload.");
+  const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
+  account = accounts[0];
+  const {createClient} = await import("https://cdn.jsdelivr.net/npm/genlayer-js@2.2.1/+esm");
+  const {studionet} = await import("https://cdn.jsdelivr.net/npm/genlayer-js@2.2.1/dist/chains/index.js/+esm");
+  client = createClient({chain: studionet, account, provider: window.ethereum});
+  await client.connect("studionet");
+  $("accountLine").textContent = "connected · " + short(account);
+  $("connectBtn").textContent = "Wallet connected";
+  $("consolePill").textContent = "signing as " + short(account);
+  $("consolePill").className = "pill";
+  log("Wallet connected: " + account + " (studionet)");
+  return client;
+}
+$("connectBtn").addEventListener("click", async () => {
+  try{ await ensureClient(); }catch(e){ log("Connect failed: " + (e.message || e)); }
+});
+
+async function write(fn, args, value){
+  const c = await ensureClient();
+  const address = contractAddress();
+  log(`→ ${fn}(${args.map(a => typeof a === "string" && a.length > 60 ? a.slice(0,57)+"…" : a).join(", ")})` +
+      (value !== undefined ? ` value=${value} wei` : ""));
+  const hash = await c.writeContract({address, functionName: fn, args,
+    ...(value !== undefined ? {value} : {})});
+  log(`✓ ${fn} tx ${hash}`);
+  log(`  ${EXPLORER}/tx/${hash}`);
+  return hash;
+}
+async function read(fn, args){
+  const c = await ensureClient();
+  const address = contractAddress();
+  const res = await c.readContract({address, functionName: fn, args});
+  $("readOut").textContent = typeof res === "string" ? res : JSON.stringify(res, (k,v)=>typeof v==="bigint"?v.toString():v, 2);
+  log(`✓ read ${fn}`);
+  return res;
+}
+function guard(form, fn){
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]"); if(btn) btn.disabled = true;
+    try{ await fn(); }catch(err){ log("✕ " + (err.message || err)); }
+    finally{ if(btn) btn.disabled = false; }
+  });
+}
+
+/* create_grant */
+function trancheSum(){
+  try{
+    const arr = JSON.parse($("cgTranches").value);
+    if(!Array.isArray(arr)) return null;
+    return {arr, sum: arr.reduce((a,t)=>a+BigInt(t.amount_wei ?? t.amount ?? 0), 0n)};
+  }catch{ return null; }
+}
+function refreshSum(){
+  const s = trancheSum();
+  $("cgSum").value = s ? s.sum.toString() : "invalid JSON";
+  if(s) $("cgValue").value = s.sum.toString();
+}
+$("cgTranches").addEventListener("input", refreshSum); refreshSum();
+
+guard($("createForm"), async () => {
+  const s = trancheSum();
+  if(!s) throw new Error("Tranches JSON is invalid.");
+  if(s.arr.length < 2 || s.arr.length > 6) throw new Error(`Seal 2–6 tranches (got ${s.arr.length}).`);
+  for(const [i,t] of s.arr.entries()){
+    if(BigInt(t.amount_wei ?? t.amount ?? 0) <= 0n) throw new Error(`Tranche ${i+1} amount_wei must be > 0.`);
+    if(!t.milestone) throw new Error(`Tranche ${i+1} needs a milestone.`);
+    if(typeof t.criteria !== "string" || !t.criteria.trim()) throw new Error(`Tranche ${i+1} needs numbered criteria text.`);
+    if(!Number.isInteger(t.criteria_count) || t.criteria_count < 1 || t.criteria_count > 8) throw new Error(`Tranche ${i+1} criteria_count must be 1–8.`);
+  }
+  const value = BigInt($("cgValue").value.trim());
+  if(value !== s.sum) throw new Error(`Value ${value} wei ≠ tranche sum ${s.sum} wei. The lock must equal the sealed total exactly.`);
+  await write("create_grant",
+    [$("cgId").value.trim(), $("cgGrantee").value.trim(), $("cgTranches").value.trim(),
+     Number($("cgTrancheWindow").value), Number($("cgAdjWindow").value)], value);
+});
+
+/* submit_evidence + SHA-256 */
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+$("evText").addEventListener("input", async e => {
+  $("evSha").value = e.target.value ? await sha256Hex(e.target.value) : "";
+});
+guard($("evidenceForm"), async () => {
+  const text = $("evText").value;
+  const sha = await sha256Hex(text);
+  $("evSha").value = sha;
+  await write("submit_evidence", [$("evGrant").value.trim(), $("evUrl").value.trim(), text, sha]);
+});
+
+/* adjudicate + lifecycle */
+document.querySelectorAll("#lifecycleForm [data-fn]").forEach(btn =>
+  btn.addEventListener("click", async () => {
+    const id = $("lcGrant").value.trim();
+    if(!id){ log("✕ Enter a grant ID first."); $("lcGrant").focus(); return; }
+    btn.disabled = true;
+    try{ await write(btn.dataset.fn, [id]); }
+    catch(err){ log("✕ " + (err.message || err)); }
+    finally{ btn.disabled = false; }
+  }));
+
+/* reads */
+$("readGrantBtn").addEventListener("click", async () => {
+  try{
+    const id = $("rdGrant").value.trim();
+    if(!id) throw new Error("Enter a grant ID for get_grant.");
+    await read("get_grant", [id]);
+  }catch(err){ log("✕ " + (err.message || err)); }
+});
+$("readStatsBtn").addEventListener("click", async () => {
+  try{ await read("get_stats", []); }catch(err){ log("✕ " + (err.message || err)); }
+});
+
+loadData();
+</script>
+</body>
+</html>
